@@ -67,11 +67,20 @@ for version 7 before running these optional targets.
 
 ## Validation and reporting problems
 
-The Linux first-run example was checked with PhysiCell 1.14.2 on x86-64 Zorin OS
-18.1 (Ubuntu 24.04 base), using GCC 13.3.0. Native macOS and Windows verification
-is pending; the platform instructions cite the relevant
-package-manager documentation. Python/Jupyter, image conversion, video creation
-and intracellular integrations are separate from the simulator smoke check.
+The PhysiCell 1.14.2 template compiled and ran on all three systems below.
+Each run used two OpenMP threads for 60 simulated minutes and produced
+`output/initial.svg` and `output/final.svg`.
+
+| Platform | Compiler |
+| --- | --- |
+| Zorin OS 18.1 (Ubuntu 24.04 base, x86-64) | GCC 13.3.0 |
+| macOS 27.2.1 (Apple Silicon, arm64) | Homebrew GCC 16.1.0 |
+| Windows 11 (build 22631, x86-64) | MSYS2 UCRT64 GCC 16.2.0 with libgomp |
+
+These checks cover the base simulator. Linux and macOS used existing compilers.
+On Windows, Git for Windows and the temporary MSYS2 environment used the
+Windows certificate store for downloads. The checks did not cover the graphical installer,
+Python/Jupyter, image conversion, video creation or intracellular integrations.
 
 When reporting a problem, include your operating system/architecture, PhysiCell
 release, terminal, compiler version, the exact command and its error output.

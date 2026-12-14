@@ -16,10 +16,10 @@ pacman -Syu
 
 If the update asks to close the terminal, follow that instruction, reopen
 **MSYS2 UCRT64**, and run `pacman -Syu` again to finish the update. Then install
-the native UCRT64 GCC toolchain with the MSYS shell's Make and Git:
+the UCRT64 compiler and OpenMP library with the MSYS shell's Make and Git:
 
 ```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-gcc make git
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libgomp make git
 echo "$MSYSTEM"
 which g++
 g++ --version
@@ -29,7 +29,10 @@ make --version
 Expect `UCRT64` and a compiler under `/ucrt64/bin/`. If another compiler is
 selected, reopen the correct MSYS2 shell and check `printenv PHYSICELL_CPP` for
 an old override; `unset PHYSICELL_CPP` selects the default `g++` in this terminal.
-The GCC package supplies OpenMP support.
+
+If linking fails with `cannot find -lgomp`, rerun the package command above
+and then retry `make -j2`. The UCRT64 GCC 16.2.0 package lists the OpenMP
+library (`libgomp`) as optional, and PhysiCell requires it.
 
 UCRT64 is MSYS2's recommended environment for new installations. This guide
 covers the base simulator; compatibility with separately distributed
